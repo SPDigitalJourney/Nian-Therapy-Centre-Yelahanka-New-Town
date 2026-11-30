@@ -237,24 +237,25 @@
     .btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
     .btn-whatsapp:hover { background: #1DA851; border-color: #1DA851; color: #fff; }
 
-    /* Header */
+    /* Header - Always Readable Background */
     header {
       position: fixed;
       top: 0; left: 0; width: 100%;
       z-index: 1000;
-      padding: 1.15rem 5%;
+      padding: 1rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: var(--transition);
       color: var(--bg-cream);
+      background: rgba(25, 22, 20, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     header.scrolled {
-      background: rgba(247, 244, 239, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(247, 244, 239, 0.97);
       color: var(--text-main);
-      padding: 0.85rem 5%;
+      padding: 0.8rem 5%;
       border-bottom: 1px solid var(--border-soft);
     }
     .brand-lockup { display: flex; align-items: center; gap: 0.8rem; }
@@ -283,10 +284,10 @@
     }
     .nav-cta:hover { background: var(--accent-gold); border-color: var(--accent-gold); color: #fff; }
 
-    .menu-toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .menu-toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 4px; color: inherit; }
     .menu-toggle span { width: 24px; height: 1.5px; background: currentColor; }
 
-    /* Hero Moving Slideshow (Ken Burns Effect) */
+    /* Hero Moving Slideshow */
     .hero {
       position: relative;
       height: 100vh;
@@ -367,10 +368,13 @@
     .section-header h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); margin-bottom: 0.75rem; line-height: 1.15; }
     .section-header p { color: var(--text-muted); }
 
+    /* Always visible (never hidden on load) */
+    .reveal { opacity: 1; transform: none; }
+
     /* Philosophy / About */
     .philosophy-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 5rem; align-items: center; }
     .arch-frame { overflow: hidden; border-radius: 260px 260px 0 0; aspect-ratio: 4 / 4.6; background: var(--bg-sand); }
-    .arch-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+    .arch-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; display: block; }
     .arch-frame:hover img { transform: scale(1.04); }
     .philosophy-text h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 1.3rem; }
     .philosophy-text p { color: var(--text-muted); margin-bottom: 1.25rem; }
@@ -411,7 +415,7 @@
     .ritual-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px rgba(25, 22, 20, 0.08); }
     .ritual-card.hidden { display: none; }
     .ritual-img { aspect-ratio: 16 / 10; overflow: hidden; background: #ded6ca; position: relative; }
-    .ritual-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.85s ease; }
+    .ritual-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.85s ease; display: block; }
     .ritual-card:hover .ritual-img img { transform: scale(1.05); }
     .badge-royal {
       position: absolute; top: 1rem; left: 1rem;
@@ -493,9 +497,9 @@
     .sanctuary-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
     .sanctuary-img { aspect-ratio: 3 / 4; overflow: hidden; background: #2b2723; }
     .sanctuary-img.offset { transform: translateY(2rem); }
-    .sanctuary-img img { width: 100%; height: 100%; object-fit: cover; }
+    .sanctuary-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Photo Gallery Section (3-column balanced grid for 15 real photos) */
+    /* Photo Gallery Section */
     .gallery-section { background: var(--bg-cream); }
     .gallery-grid {
       display: grid;
@@ -801,9 +805,6 @@
     .booking-success { display: none; text-align: center; padding: 1rem 0; }
     .booking-success h4 { font-size: 1.8rem; margin-bottom: 0.7rem; color: var(--accent-sage); }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
     @media (max-width: 1120px) {
       .rituals-grid, .reviews-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .philosophy-grid, .sanctuary-grid, .visit-grid { grid-template-columns: 1fr; gap: 2.8rem; }
@@ -916,11 +917,11 @@
     <!-- About & Local Description -->
     <section id="about">
       <div class="container philosophy-grid">
-        <div class="arch-frame reveal">
+        <div class="arch-frame">
           <img src="images/gallery-reception-1.jpg" onerror="this.onerror=null;this.src='images/aroma-therapy.jpg';" alt="Nian Therapy Centre Reception in Yelahanka New Town Bengaluru">
         </div>
 
-        <div class="philosophy-text reveal">
+        <div class="philosophy-text">
           <span class="eyebrow">Best Spa Experience in Yelahanka</span>
           <h2>Authentic Massage Therapy, Private Suites &amp; Holistic Care.</h2>
           <p class="about-highlight">
@@ -941,13 +942,13 @@
     <!-- Therapies Menu -->
     <section id="therapies" class="rituals">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="eyebrow">Oil Treatments, Lotion Treatments &amp; Spa Packages</span>
           <h2>Therapies &amp; Royal Experiences</h2>
           <p>Transparent pricing starting from &#8377;999 onwards. Browse therapies below or open our WhatsApp catalogue.</p>
         </div>
 
-        <div class="filter-tabs reveal">
+        <div class="filter-tabs">
           <button class="tab-btn active" data-filter="all">All Rituals (12)</button>
           <button class="tab-btn" data-filter="massage">Massages</button>
           <button class="tab-btn" data-filter="suites">Couple &amp; VIP Suites</button>
@@ -955,7 +956,7 @@
         </div>
 
         <div class="rituals-grid">
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/dry-thai.jpg" alt="Dry Thai Massage in Yelahanka Bengaluru" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Traditional Therapy</span><span>60 / 90 Min</span></div>
@@ -968,7 +969,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/swedish-massage.jpg" alt="Swedish Massage Oil and Lotion Treatment in Bengaluru" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Oil / Lotion Treatment</span><span>Full Body</span></div>
@@ -981,7 +982,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/deep-tissue.jpg" alt="Deep Tissue Massage at Nian Therapy Centre" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Pain Relief</span><span>Deep Pressure</span></div>
@@ -994,7 +995,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/balinese-massage.jpg" alt="Balinese Massage Yelahanka" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Holistic Healing</span><span>Aromatic Oils</span></div>
@@ -1007,7 +1008,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/aroma-therapy.jpg" alt="Aroma Therapy Massage Essential Oils" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Botanical Oils</span><span>Custom Scent</span></div>
@@ -1020,7 +1021,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="massage">
+          <article class="ritual-card" data-category="massage">
             <div class="ritual-img"><img src="images/foot-massage.jpg" alt="Foot Reflexology Massage" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Reflexology</span><span>Floral Soak</span></div>
@@ -1033,7 +1034,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="suites">
+          <article class="ritual-card" data-category="suites">
             <div class="ritual-img"><img src="images/couple-massage.jpg" alt="Private Couples Massage Suite Bengaluru" loading="lazy"><span class="badge-royal">Private Suite</span></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Couples Massage</span><span>Candlelit Suite</span></div>
@@ -1046,7 +1047,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="suites">
+          <article class="ritual-card" data-category="suites">
             <div class="ritual-img"><img src="images/gallery-vip-2.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Semi VIP Spa Session" loading="lazy"><span class="badge-royal">Upgraded Suite</span></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Private Suite</span><span>Extended Session</span></div>
@@ -1059,7 +1060,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="suites">
+          <article class="ritual-card" data-category="suites">
             <div class="ritual-img"><img src="images/vip-session.jpg" alt="Exclusive VIP Spa Session" loading="lazy"><span class="badge-royal">VIP Exclusive</span></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Exclusive Suite</span><span>Personal Care</span></div>
@@ -1072,7 +1073,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="suites">
+          <article class="ritual-card" data-category="suites">
             <div class="ritual-img"><img src="images/vvip-jacuzzi.jpg" alt="VVIP Royal Jacuzzi Session Bengaluru" loading="lazy"><span class="badge-royal">Jacuzzi Suite</span></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>VVIP Suite</span><span>Jacuzzi + Massage</span></div>
@@ -1085,7 +1086,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="rituals">
+          <article class="ritual-card" data-category="rituals">
             <div class="ritual-img"><img src="images/turkish-hamam.jpg" alt="Turkish Hamam Steam and Foam Ritual in Yelahanka" loading="lazy"><span class="badge-royal">Steam &amp; Detox</span></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Bath Ritual</span><span>Steam &amp; Foam</span></div>
@@ -1098,7 +1099,7 @@
             </div>
           </article>
 
-          <article class="ritual-card reveal" data-category="rituals">
+          <article class="ritual-card" data-category="rituals">
             <div class="ritual-img"><img src="images/scrub-polishing.jpg" alt="Scrub and Body Polishing Treatment" loading="lazy"></div>
             <div class="ritual-body">
               <div class="ritual-meta"><span>Skin Renewal</span><span>Honey &amp; Salts</span></div>
@@ -1112,7 +1113,7 @@
           </article>
         </div>
 
-        <div class="menu-cta-bar reveal">
+        <div class="menu-cta-bar">
           <a href="https://wa.me/c/919606836149" target="_blank" rel="noopener" class="btn btn-gold">Open Full WhatsApp Online Menu</a>
           <a href="https://wa.me/919606836159?text=Hello%20Nian%20Therapy%20Centre!%20Please%20share%20your%20Spa%20Packages%20and%20available%20time%20slots." target="_blank" rel="noopener" class="btn btn-whatsapp">Book Spa Packages / Group Slots</a>
         </div>
@@ -1122,13 +1123,13 @@
     <!-- Interactive WhatsApp Lead Funnel -->
     <section id="funnel" class="funnel-section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="eyebrow">Online Spa Booking Concierge</span>
           <h2>Not Sure Which Therapy Fits Best?</h2>
           <p>Answer 2 quick questions to get an instant recommendation for oil, lotion, or suite packages and check live availability on WhatsApp.</p>
         </div>
 
-        <div class="funnel-box reveal">
+        <div class="funnel-box">
           <div class="funnel-steps-indicator">
             <span class="funnel-step-pill active" id="pill1">1. Your Goal</span>
             <span class="funnel-step-pill" id="pill2">2. Timing</span>
@@ -1211,7 +1212,7 @@
     <!-- Royal Suites Highlight -->
     <section id="suites" class="sanctuary">
       <div class="container sanctuary-grid">
-        <div class="reveal">
+        <div>
           <span class="eyebrow">Private Suites, Jacuzzi, Turkish Hamam &amp; Group Packages</span>
           <h2>Luxury Suites for Men, Women, Couples &amp; Group Bookings.</h2>
           <p>Elevate your visit to Nian Therapy Centre with our Private Suites, soothing Turkish Hamam steam rituals, Oil &amp; Lotion Spa Packages, and rose-petal VVIP Jacuzzi rooms.</p>
@@ -1224,23 +1225,23 @@
           <button class="btn btn-light open-booking" data-ritual="Group Bookings / Spa Packages">Enquire Suites &amp; Packages</button>
         </div>
 
-        <div class="sanctuary-gallery reveal">
+        <div class="sanctuary-gallery">
           <div class="sanctuary-img"><img src="images/gallery-vvip-1.jpg" onerror="this.onerror=null;this.src='images/vvip-jacuzzi.jpg';" alt="VVIP Royal Suite Gold Tufted Bed at Nian Therapy Centre" loading="lazy"></div>
           <div class="sanctuary-img offset"><img src="images/gallery-jacuzzi-1.jpg" onerror="this.onerror=null;this.src='images/turkish-hamam.jpg';" alt="Rose-Petal Royal Jacuzzi at Nian Therapy Centre" loading="lazy"></div>
         </div>
       </div>
     </section>
 
-    <!-- Real Photo Gallery Section (All 15 Real Centre Photos in Balanced 3-Column Grid) -->
+    <!-- Real Photo Gallery Section (All 15 Real Centre Photos) -->
     <section id="gallery" class="gallery-section">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header">
           <span class="eyebrow">Real Photos &bull; Inside Nian Therapy Centre</span>
           <h2>Our Suites, Jacuzzis, Foot Spa &amp; Reception</h2>
           <p>Click any photo to view full-screen. Every room pictured below is at our Yelahanka New Town centre.</p>
         </div>
 
-        <div class="filter-tabs reveal">
+        <div class="filter-tabs">
           <button class="tab-btn active" data-gallery-filter="all">All Photos (15)</button>
           <button class="tab-btn" data-gallery-filter="vvip">VVIP, Couple &amp; Jacuzzi (6)</button>
           <button class="tab-btn" data-gallery-filter="rooms">Rooms, Lounge &amp; Foot Spa (6)</button>
@@ -1249,59 +1250,811 @@
 
         <div class="gallery-grid" id="galleryGrid">
           <!-- VVIP, Couple & Jacuzzi (6) -->
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="VVIP Royal Suite &bull; Gold Bed" data-desc="Plush velvet tufted bed with fresh swan towels, lotus decor & private attached Jacuzzi." data-ritual="VVIP Royal Jacuzzi Session">
-            <img src="images/gallery-vvip-1.jpg" alt="VVIP Royal Suite gold velvet bed at Nian Therapy Centre Yelahanka" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="VVIP Royal Suite &bull; Gold Bed" data-desc="Plush velvet tufted bed with fresh swan towels, lotus decor & private attached Jacuzzi." data-ritual="VVIP Royal Jacuzzi Session">
+            <img src="images/gallery-vvip-1.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="VVIP Royal Suite gold velvet bed at Nian Therapy Centre Yelahanka" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">VVIP &amp; Jacuzzi Suites</span><span class="gallery-title">VVIP Royal Suite</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="VVIP Suite &amp; Attached Jacuzzi" data-desc="Ambient VVIP suite with plush massage bed, candlelit screen & private Jacuzzi behind curtains." data-ritual="VVIP Royal Jacuzzi Session">
-            <img src="images/gallery-vvip-2.jpg" alt="VVIP Suite pink ambient lighting and attached jacuzzi" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="VVIP Suite &amp; Attached Jacuzzi" data-desc="Ambient VVIP suite with plush massage bed, candlelit screen & private Jacuzzi behind curtains." data-ritual="VVIP Royal Jacuzzi Session">
+            <img src="images/gallery-vvip-2.jpg" onerror="this.onerror=null;this.src='images/vvip-jacuzzi.jpg';" alt="VVIP Suite pink ambient lighting and attached jacuzzi" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">VVIP &amp; Jacuzzi Suites</span><span class="gallery-title">VVIP Suite &amp; Bath</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="Royal Rose-Petal Jacuzzi" data-desc="Warm hydrotherapy jacuzzi adorned with fresh rose petals, candles & LED mirror vanity." data-ritual="VVIP Royal Jacuzzi Session">
-            <img src="images/gallery-jacuzzi-1.jpg" alt="Rose-petal Jacuzzi bath with LED mirror at Nian Therapy Centre" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="Royal Rose-Petal Jacuzzi" data-desc="Warm hydrotherapy jacuzzi adorned with fresh rose petals, candles & LED mirror vanity." data-ritual="VVIP Royal Jacuzzi Session">
+            <img src="images/gallery-jacuzzi-1.jpg" onerror="this.onerror=null;this.src='images/vvip-jacuzzi.jpg';" alt="Rose-petal Jacuzzi bath with LED mirror at Nian Therapy Centre" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">VVIP &amp; Jacuzzi Suites</span><span class="gallery-title">Rose-Petal Jacuzzi</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="Chromotherapy Jacuzzi Bath" data-desc="Ambient blue-lit hydrotherapy jets with fresh flowers and essential bath care." data-ritual="VVIP Royal Jacuzzi Session">
-            <img src="images/gallery-jacuzzi-2.jpg" alt="Blue ambient lit Jacuzzi spa tub with candles" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="Chromotherapy Jacuzzi Bath" data-desc="Ambient blue-lit hydrotherapy jets with fresh flowers and essential bath care." data-ritual="VVIP Royal Jacuzzi Session">
+            <img src="images/gallery-jacuzzi-2.jpg" onerror="this.onerror=null;this.src='images/vvip-jacuzzi.jpg';" alt="Blue ambient lit Jacuzzi spa tub with candles" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">VVIP &amp; Jacuzzi Suites</span><span class="gallery-title">Chromotherapy Jacuzzi</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="Private Couples Massage Room" data-desc="Two parallel massage tables, floral table decor, AC & private bath access for couples." data-ritual="Couple Massage">
-            <img src="images/gallery-couple.jpg" alt="Private Couples Massage Room at Nian Therapy Centre Bengaluru" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="Private Couples Massage Room" data-desc="Two parallel massage tables, floral table decor, AC & private bath access for couples." data-ritual="Couple Massage">
+            <img src="images/gallery-couple.jpg" onerror="this.onerror=null;this.src='images/couple-massage.jpg';" alt="Private Couples Massage Room at Nian Therapy Centre Bengaluru" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">Couples Massage</span><span class="gallery-title">Couples Massage Room</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="vvip" data-title="VIP Private Therapy Suite" data-desc="Diamond-tufted headboard, ambient mood lighting & tranquil private sanctuary." data-ritual="VIP Session">
-            <img src="images/gallery-vip-1.jpg" alt="VIP Private Suite with ambient lighting" loading="lazy">
+          <div class="gallery-item" data-gcat="vvip" data-title="VIP Private Therapy Suite" data-desc="Diamond-tufted headboard, ambient mood lighting & tranquil private sanctuary." data-ritual="VIP Session">
+            <img src="images/gallery-vip-1.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="VIP Private Suite with ambient lighting" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">VVIP &amp; Jacuzzi Suites</span><span class="gallery-title">VIP Ambient Suite</span></div>
           </div>
 
           <!-- Rooms, Lounge & Foot Spa (6) -->
-          <div class="gallery-item reveal" data-gcat="rooms" data-title="Semi VIP Velvet Suite" data-desc="Scalloped olive velvet headboard, soft cove lighting & fresh towel presentation." data-ritual="Semi VIP Session">
-            <img src="images/gallery-vip-2.jpg" alt="Semi VIP velvet suite at Nian Therapy Centre" loading="lazy">
+          <div class="gallery-item" data-gcat="rooms" data-title="Semi VIP Velvet Suite" data-desc="Scalloped olive velvet headboard, soft cove lighting & fresh towel presentation." data-ritual="Semi VIP Session">
+            <img src="images/gallery-vip-2.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Semi VIP velvet suite at Nian Therapy Centre" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">Private Suites</span><span class="gallery-title">Semi VIP Velvet Suite</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="rooms" data-title="Hygienic Single Therapy Suite" data-desc="Sanitized single therapy room with swan-folded towels, lotus blossom & AC comfort." data-ritual="Deep Tissue Massage">
-            <img src="images/gallery-room-2.jpg" alt="Single therapy room with lotus towel art" loading="lazy">
+          <div class="gallery-item" data-gcat="rooms" data-title="Hygienic Single Therapy Suite" data-desc="Sanitized single therapy room with swan-folded towels, lotus blossom & AC comfort." data-ritual="Deep Tissue Massage">
+            <img src="images/gallery-room-2.jpg" onerror="this.onerror=null;this.src='images/deep-tissue.jpg';" alt="Single therapy room with lotus towel art" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">Therapy Rooms</span><span class="gallery-title">Freshly Prepared Suite</span></div>
           </div>
 
-          <div class="gallery-item reveal" data-gcat="rooms" data-title="Private Suite Refreshment Lounge" data-desc="Plush blush seating, cold beverages & floral table setting inside our private suites." data-ritual="VVIP Royal Jacuzzi Session">
-            <img src="images/gallery-lounge.jpg" alt="Private suite sofa lounge with refreshments" loading="lazy">
+          <div class="gallery-item" data-gcat="rooms" data-title="Private Suite Refreshment Lounge" data-desc="Plush blush seating, cold beverages & floral table setting inside our private suites." data-ritual="VVIP Royal Jacuzzi Session">
+            <img src="images/gallery-lounge.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Private suite sofa lounge with refreshments" loading="lazy">
             <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
             <div class="gallery-overlay"><span class="gallery-cat">Suite Lounge</span><span class="gallery-title">Suite Refreshment Lounge</span></div>
           </div>
 
-          <div class="ga
+          <div class="gallery-item" data-gcat="rooms" data-title="Royal Foot Reflexology Thrones" data-desc="Carved purple-velvet & gold thrones with warm rose-petal copper foot soak bowls." data-ritual="Foot Massage">
+            <img src="images/gallery-foot-spa.jpg" onerror="this.onerror=null;this.src='images/foot-massage.jpg';" alt="Royal velvet Foot Massage chairs with rose petal bowls" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Foot Reflexology</span><span class="gallery-title">Royal Foot Spa Thrones</span></div>
+          </div>
+
+          <div class="gallery-item" data-gcat="rooms" data-title="Candlelit Sanctuary Corridor" data-desc="Soft ambient lighting and candle-lined walkway leading to our private therapy suites." data-ritual="Aroma Therapy Massage">
+            <img src="images/gallery-corridor.jpg" onerror="this.onerror=null;this.src='images/aroma-therapy.jpg';" alt="Candlelit corridor inside Nian Therapy Centre" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Sanctuary Ambience</span><span class="gallery-title">Candlelit Corridor</span></div>
+          </div>
+
+          <div class="gallery-item" data-gcat="rooms" data-title="Royal Waiting &amp; Hospitality Lounge" data-desc="Complimentary refreshments, gold-accented armchairs & serene mirror-gallery reception." data-ritual="VIP Session">
+            <img src="images/gallery-reception-2.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Nian Therapy Centre waiting lounge with refreshments" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Hospitality</span><span class="gallery-title">Hospitality Lounge</span></div>
+          </div>
+
+          <!-- Reception & Landmark (3) -->
+          <div class="gallery-item" data-gcat="location" data-title="Grand Reception &amp; Flower Rangoli" data-desc="Welcoming backlit onyx reception counter with serene Buddha emblem & daily floral rangoli." data-ritual="Aroma Therapy Massage">
+            <img src="images/gallery-reception-1.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Nian Therapy Centre reception desk with flower rangoli" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Reception</span><span class="gallery-title">Grand Onyx Reception</span></div>
+          </div>
+
+          <div class="gallery-item" data-gcat="location" data-title="2nd Floor Entrance Walkway" data-desc="Look for the Nian Therapy Centre Spa signboard leading straight to our 2nd floor reception." data-ritual="Dry Thai Massage">
+            <img src="images/gallery-entrance.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Nian Therapy Centre 2nd Floor entrance signboard" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Entrance</span><span class="gallery-title">2nd Floor Signboard</span></div>
+          </div>
+
+          <div class="gallery-item" data-gcat="location" data-title="Building Landmark &bull; Yelahanka" data-desc="2nd Floor, 90, 1st A Main Rd (above Yousta store, below Amritsar Haveli), near Central Mall." data-ritual="Foot Massage">
+            <img src="images/gallery-exterior.jpg" onerror="this.onerror=null;this.src='images/vip-session.jpg';" alt="Nian Therapy Centre building exterior above Yousta near Central Mall Yelahanka" loading="lazy">
+            <span class="gallery-zoom-badge" aria-hidden="true">&#x2922;</span>
+            <div class="gallery-overlay"><span class="gallery-cat">Location Landmark</span><span class="gallery-title">Building Exterior</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 360° Virtual Tour (All 7 Panoramas) -->
+    <section id="virtual-tour" class="tour-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive 360&deg; Walkthrough</span>
+          <h2>Step Inside Nian Therapy Centre</h2>
+          <p>Inspect our hygienic Private Suites, Massage Rooms, Turkish Hamam &amp; Royal ambience across all 7 panoramas before booking.</p>
+        </div>
+
+        <div class="tour-controls" id="tourControls">
+          <button class="tour-tab active" data-tour="0">360&deg; View 01</button>
+          <button class="tour-tab" data-tour="1">360&deg; View 02</button>
+          <button class="tour-tab" data-tour="2">360&deg; View 03</button>
+          <button class="tour-tab" data-tour="3">360&deg; View 04</button>
+          <button class="tour-tab" data-tour="4">360&deg; View 05</button>
+          <button class="tour-tab" data-tour="5">360&deg; View 06</button>
+          <button class="tour-tab" data-tour="6">360&deg; View 07</button>
+        </div>
+
+        <div class="tour-frame-wrap">
+          <iframe
+            id="virtualTourIframe"
+            title="Nian Therapy Centre 360 Virtual Tour"
+            src="https://www.google.com/maps/embed?pb=!4v1795949349128!6m8!1m7!1sCAoSHENJQUJJaERiOFp0ZkZQMFdKRmJSWVl2bzJpYjA.!2m2!1d0!2d0!3f349.73562022689634!4f25.226632059845983!5f0.4000000000000002"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+
+        <div class="tour-caption-bar">
+          <span id="tourStatus">Viewing Panorama 1 of 7 &bull; Drag inside the frame to rotate 360&deg;</span>
+          <div style="display:flex; gap:0.75rem;">
+            <button type="button" class="tab-btn" id="prevTour">&larr; Previous</button>
+            <button type="button" class="tab-btn" id="nextTour">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Review Display & Smart Review Funnel -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Guest Voices &amp; Live Google Reviews</span>
+          <h2>Best Spa Experience in Yelahanka</h2>
+          <p>Read guest experiences or share your own visit rating directly on Google.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;Clean, hygienic rooms right near Central Mall Yelahanka. Their certified therapist gave a Deep Tissue Massage that relieved my back pain completely.&rdquo;</p>
+            <span class="reviewer">Rahul M. &bull; Yelahanka New Town</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;Booked the Couples Massage &amp; VVIP Royal Jacuzzi Session for our anniversary. Private suite, candlelight, and warm hospitality made it unforgettable.&rdquo;</p>
+            <span class="reviewer">Ananya &amp; Kabir &bull; Sahakar Nagar</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;Tried the Turkish Hamam and Oil Treatments—professional service for both men and women, plus super fast Online Spa Booking on WhatsApp.&rdquo;</p>
+            <span class="reviewer">Sneha K. &bull; Hebbal, Bengaluru</span>
+          </article>
+        </div>
+
+        <!-- Interactive Live Review Funnel -->
+        <div class="review-funnel-box">
+          <span class="eyebrow">Live Review Funnel</span>
+          <h3>Visited Nian Therapy Centre Recently?</h3>
+          <p>Tap a star below to rate your experience or jump directly to our live Google Reviews page.</p>
+
+          <div class="star-picker" id="starPicker" aria-label="Rate your experience from 1 to 5 stars">
+            <button type="button" class="star-pick-btn" data-rating="1" aria-label="1 star">&#9733;</button>
+            <button type="button" class="star-pick-btn" data-rating="2" aria-label="2 stars">&#9733;</button>
+            <button type="button" class="star-pick-btn" data-rating="3" aria-label="3 stars">&#9733;</button>
+            <button type="button" class="star-pick-btn" data-rating="4" aria-label="4 stars">&#9733;</button>
+            <button type="button" class="star-pick-btn" data-rating="5" aria-label="5 stars">&#9733;</button>
+          </div>
+
+          <div style="margin-bottom:0.5rem;">
+            <a href="https://g.page/r/Ce5iKLGHd7hDEBM/review" target="_blank" rel="noopener" class="btn btn-light">View / Write Google Review</a>
+          </div>
+
+          <div class="funnel-result" id="reviewFunnelHigh">
+            <p style="color:#EAD8B8; margin-bottom:1rem;">Thank you for the wonderful rating! Sharing it on Google helps local guests in Yelahanka discover us.</p>
+            <a href="https://g.page/r/Ce5iKLGHd7hDEBM/review" target="_blank" rel="noopener" class="btn btn-gold">Post Review on Google Now</a>
+          </div>
+
+          <div class="funnel-result" id="reviewFunnelSupport">
+            <p style="color:#EAD8B8; margin-bottom:1rem;">We value your feedback and would love to make things right immediately. Message our manager privately on WhatsApp, or share a Google review anytime.</p>
+            <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+              <a href="https://wa.me/919606836159?text=Hello%20Nian%20Therapy%20Centre%20Manager%2C%20I%20would%20like%20to%20share%20private%20feedback%20about%20my%20recent%20visit." target="_blank" rel="noopener" class="btn btn-whatsapp">Message Manager on WhatsApp</a>
+              <a href="https://g.page/r/Ce5iKLGHd7hDEBM/review" target="_blank" rel="noopener" class="btn btn-light">Google Review Link</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions & Answers (AEO & Local SEO) -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Questions &amp; Answers</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about our Massage Therapy, Oil &amp; Lotion Treatments, Spa Packages, Turkish Hamam, Jacuzzi, and Online Spa Booking.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">Where is Nian Therapy Centre located in Bengaluru? <span class="icon">+</span></button>
+            <div class="faq-a" style="max-height:240px;"><div class="faq-a-inner">We are located at <strong>2nd Floor, 90, 1st A Main Rd, near Central Mall, 1st Stage, Yelahanka New Town, Bengaluru, Karnataka 560064</strong> (above Yousta store and below Amritsar Haveli)—conveniently reachable from Yelahanka, Jakkur, Sahakar Nagar, Vidyaranyapura, and Hebbal.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">Do you offer services for men, women, couples, and group bookings? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Yes! Our certified therapists provide personalized, hygienic &amp; professional spa services for <strong>men, women &amp; couples</strong>, including Oil Treatments, Lotion Treatments, Spa Packages, Private Suites, Jacuzzi, Turkish Hamam, and Group Bookings.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">What are your opening hours? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">We are open <strong>all 7 days a week (Sunday through Saturday) from 10:00 AM to 10:00 PM</strong>.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">What are the starting prices for massages &amp; VIP suites? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Foot Massage starts at &#8377;999; Dry Thai Massage at &#8377;1,999; Aroma Therapy at &#8377;2,199; Balinese Massage at &#8377;2,799; Swedish, Deep Tissue &amp; Body Polishing at &#8377;2,999; Semi VIP at &#8377;3,499; VIP Session at &#8377;3,999; Couple Massage at &#8377;4,999; and Turkish Hamam &amp; VVIP Royal Jacuzzi Sessions at &#8377;5,999 onwards.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">Which massage should I pick: Dry Thai, Swedish, Deep Tissue, or Balinese? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Pick <strong>Dry Thai Massage</strong> (no oil) for assisted stretching and joint flexibility; <strong>Deep Tissue</strong> for stubborn muscle knots, back pain, and gym recovery; <strong>Swedish Massage</strong> for gentle, soothing oil or lotion relaxation; and <strong>Balinese Massage</strong> for a calming fusion of acupressure, stretches, and aromatic essential oils.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">How do I view the online menu or use Online Spa Booking? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">View our full WhatsApp Online Menu at <a href="https://wa.me/c/919606836149" target="_blank" rel="noopener" style="text-decoration:underline;">wa.me/c/919606836149</a>, book instantly via WhatsApp at <a href="https://wa.me/919606836159" target="_blank" rel="noopener" style="text-decoration:underline;">wa.me/919606836159</a>, or call <strong>096068 36159 / 096068 36149</strong>.</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">Do you have Private Suites, Couples Massage, Turkish Hamam &amp; Jacuzzi? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Yes. We feature Private Suites, candlelit Couples Massage rooms (&#8377;4,999 onwards), Traditional Turkish Hamam steam &amp; foam detox suites (&#8377;5,999 onwards), and our VVIP Royal Jacuzzi Suite (&#8377;5,999 onwards).</div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">What hygiene and safety standards do you maintain? <span class="icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Every suite is sanitized between sessions with fresh laundered towels, clean oils/lotions, steam-cleaned bath areas, and strictly professional therapeutic care by certified therapists.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Embedded Google Map -->
+    <section id="visit" class="visit-section">
+      <div class="container visit-grid">
+        <div class="visit-card">
+          <div>
+            <span class="eyebrow">Navigate &amp; Visit Us</span>
+            <h2>Yelahanka New Town, Bengaluru</h2>
+
+            <div class="info-block">
+              <h4>Address</h4>
+              <p>2nd Floor, 90, 1st A Main Rd, near Central Mall,<br>1st Stage, Yelahanka New Town,<br>Bengaluru, Karnataka 560064</p>
+              <p style="margin-top:0.35rem; font-size:0.84rem;"><em>Landmark: 2nd Floor, above Yousta store &amp; below Amritsar Haveli.</em></p>
+            </div>
+
+            <div class="info-block">
+              <h4>Phone &amp; Online Spa Booking</h4>
+              <p><a href="tel:+919606836159">+91 96068 36159</a> &bull; <a href="tel:+919606836149">+91 96068 36149</a></p>
+            </div>
+
+            <div class="info-block">
+              <h4>Opening Hours (All 7 Days)</h4>
+              <p>Sunday &ndash; Saturday: <strong>10:00 AM &ndash; 10:00 PM</strong></p>
+            </div>
+          </div>
+
+          <div class="visit-actions">
+            <a href="https://wa.me/919606836159?text=Hello%20Nian%20Therapy%20Centre!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-whatsapp">Book on WhatsApp</a>
+            <a href="https://wa.me/c/919606836149" target="_blank" rel="noopener" class="btn btn-gold">Online Menu</a>
+            <a href="tel:+919606836159" class="btn">Call Now</a>
+            <a href="https://www.google.com/maps/place/Nian+Therapy+Centre/@13.0953532,77.5834455,17z" target="_blank" rel="noopener" class="btn">Directions</a>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe
+            title="Nian Therapy Centre Location Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.060485346252!2d77.5834455!3d13.0953532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15ecd027b741%3A0x43b87787b12862ee!2sNian%20Therapy%20Centre!5e0!3m2!1sen!2sin!4v1795949206893!5m2!1sen!2sin"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Conditions -->
+    <section id="terms" class="terms-section">
+      <div class="terms-box" id="termsBox">
+        <button type="button" class="terms-toggle" id="termsToggle">
+          <span>Terms &amp; Conditions, Privacy &amp; Spa Etiquette</span>
+          <span style="font-family:var(--sans); color:var(--accent-gold); font-size:1.3rem;" id="termsIcon">+</span>
+        </button>
+        <div class="terms-content">
+          <div class="terms-inner">
+            <p>Welcome to <strong>Nian Therapy Centre</strong> (2nd Floor, 90, 1st A Main Rd, near Central Mall, 1st Stage, Yelahanka New Town, Bengaluru 560064). By booking an appointment or availing our services, you agree to the following terms:</p>
+
+            <h4>1. Strictly Professional Wellness &amp; Therapeutic Policy</h4>
+            <ul>
+              <li>Nian Therapy Centre provides strictly professional, certified spa and therapeutic wellness services for men, women, and couples. Any inappropriate behaviour or request outside professional therapy will result in immediate termination of the session without refund.</li>
+              <li>Guests are requested to maintain quiet, respectful etiquette inside all Private Suites, Jacuzzi rooms, Turkish Hamam, and common lounge areas.</li>
+            </ul>
+
+            <h4>2. Appointments, Group Bookings &amp; Cancellations</h4>
+            <ul>
+              <li>Please arrive <strong>10&ndash;15 minutes prior</strong> to your scheduled appointment. Late arrivals may result in reduced treatment duration so subsequent bookings remain on schedule.</li>
+              <li>Rescheduling or cancellations should be communicated at least <strong>3 hours in advance</strong> via WhatsApp (<a href="https://wa.me/919606836159">096068 36159</a>) or phone call.</li>
+              <li>For Couples Massage, Turkish Hamam, VVIP Royal Jacuzzi Sessions, Spa Packages, and Group Bookings, advance slot confirmation may be required during peak evening and weekend hours.</li>
+            </ul>
+
+            <h4>3. Health, Allergies &amp; Medical Contraindications</h4>
+            <ul>
+              <li>Guests must inform their certified therapist before the session of any medical conditions, recent surgeries, pregnancy, high/low blood pressure, heart conditions, skin allergies (for oil or lotion treatments), or open wounds.</li>
+              <li>Spa therapies are for stress relief, pain relief, and relaxation and do not substitute licensed medical diagnosis or treatment.</li>
+            </ul>
+
+            <h4>4. Pricing, Age &amp; Valuables</h4>
+            <ul>
+              <li>All listed prices (e.g., &ldquo;&#8377;1,999 onwards&rdquo;) reflect base session tiers; extended durations (60/90 min), oil/lotion upgrades, spa packages, or applicable taxes will be confirmed transparently prior to service.</li>
+              <li>Guests under 18 years of age must be accompanied by a parent or legal guardian.</li>
+              <li>Guests are advised to keep jewellery and valuables secure; Nian Therapy Centre is not liable for lost personal items.</li>
+            </ul>
+
+            <h4>5. Privacy &amp; Contact</h4>
+            <ul>
+              <li>Information shared via WhatsApp or Online Spa Booking forms (name, phone number, therapy preferences) is used solely to confirm appointments and improve guest service.</li>
+              <li>For questions regarding these terms, call <strong>096068 36159</strong> or visit our reception desk.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-lockup">
+            <svg class="brand-crest" viewBox="0 0 120 120" aria-hidden="true"><use href="#nian-crest"></use></svg>
+            <div class="brand-text">
+              <span class="logo">Nian</span>
+              <span class="logo-sub">Therapy Centre</span>
+            </div>
+          </a>
+          <p>Premium Massage Spa in Yelahanka New Town, Bengaluru. Certified therapists for men, women &amp; couples.</p>
+        </div>
+
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Sunday &ndash; Saturday</li>
+            <li>10:00 AM &ndash; 10:00 PM</li>
+            <li>Open All 7 Days</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Address &amp; Phone</h4>
+          <ul>
+            <li>2nd Floor, 90, 1st A Main Rd, near Central Mall</li>
+            <li>1st Stage, Yelahanka New Town, Bengaluru 560064</li>
+            <li><a href="tel:+919606836159">096068 36159</a> / <a href="tel:+919606836149">096068 36149</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="https://wa.me/c/919606836149" target="_blank" rel="noopener">WhatsApp Online Menu</a></li>
+            <li><a href="https://wa.me/919606836159" target="_blank" rel="noopener">Online Spa Booking</a></li>
+            <li><a href="https://g.page/r/Ce5iKLGHd7hDEBM/review" target="_blank" rel="noopener">Google Reviews</a></li>
+            <li><a href="#gallery">Real Photo Gallery</a></li>
+            <li><a href="#virtual-tour">360&deg; Virtual Tour</a></li>
+            <li><a href="#terms" id="footerTermsLink">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Nian Therapy Centre. All rights reserved.</span>
+        <span>Yelahanka New Town, Bengaluru 560064</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Concierge -->
+  <div class="floating-concierge">
+    <a href="tel:+919606836159" class="float-btn float-call">Call</a>
+    <a href="https://wa.me/919606836159?text=Hello%20Nian%20Therapy%20Centre!%20I%20would%20like%20to%20book%20a%20session." target="_blank" rel="noopener" class="float-btn float-wa">WhatsApp</a>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox-overlay" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&lsaquo;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <div>
+          <h4 id="lightboxTitle"></h4>
+          <p id="lightboxDesc"></p>
+        </div>
+        <button class="btn btn-gold" id="lightboxBookBtn">Book This Experience</button>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&rsaquo;</button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <div id="bookingFormContainer">
+        <span class="eyebrow">Online Spa Booking</span>
+        <h3>Reserve Your Session</h3>
+        <p class="modal-sub">Select your therapy, suite, or group package. Your request opens straight in WhatsApp (096068 36159).</p>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="ritualSelect">Select Therapy / Suite / Package</label>
+            <select id="ritualSelect" required>
+              <option value="Dry Thai Massage">Dry Thai Massage (&#8377;1,999 onwards)</option>
+              <option value="Swedish Massage">Swedish Massage (&#8377;2,999 onwards)</option>
+              <option value="Deep Tissue Massage">Deep Tissue Massage (&#8377;2,999 onwards)</option>
+              <option value="Balinese Massage">Balinese Massage (&#8377;2,799 onwards)</option>
+              <option value="Aroma Therapy Massage">Aroma Therapy Massage (&#8377;2,199 onwards)</option>
+              <option value="Couple Massage">Couple Massage (&#8377;4,999 onwards)</option>
+              <option value="Semi VIP Session">Semi VIP Session (&#8377;3,499 onwards)</option>
+              <option value="VIP Session">VIP Session (&#8377;3,999 onwards)</option>
+              <option value="VVIP Royal Jacuzzi Session">VVIP Royal Jacuzzi Session (&#8377;5,999 onwards)</option>
+              <option value="Turkish Hamam">Turkish Hamam (&#8377;5,999 onwards)</option>
+              <option value="Scrub & Body Polishing">Scrub &amp; Body Polishing (&#8377;2,999 onwards)</option>
+              <option value="Foot Massage">Foot Massage (&#8377;999 onwards)</option>
+              <option value="Group Bookings / Spa Packages">Group Bookings / Custom Spa Packages</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingDate">Preferred Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bookingTime">Time (10 AM &ndash; 10 PM)</label>
+              <select id="bookingTime" required>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="12:30 PM">12:30 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+                <option value="5:30 PM">5:30 PM</option>
+                <option value="7:30 PM">7:30 PM</option>
+                <option value="8:30 PM">8:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Full Name</label>
+              <input type="text" id="guestName" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="guestPhone">Phone Number</label>
+              <input type="tel" id="guestPhone" placeholder="Your mobile number" required />
+            </div>
+          </div>
+
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:1rem;">
+            By booking, you agree to our <a href="#terms" id="modalTermsLink" style="text-decoration:underline;">Terms &amp; Conditions</a>.
+          </p>
+
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Send Booking via WhatsApp</button>
+        </form>
+      </div>
+
+      <div class="booking-success" id="bookingSuccess">
+        <span class="eyebrow">Booking Ready</span>
+        <h4>Confirm on WhatsApp or Call</h4>
+        <p style="color:var(--text-muted); margin-bottom:1.4rem;" id="successMessage"></p>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <a id="waManualLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">Open WhatsApp Message</a>
+          <a href="tel:+919606836159" class="btn">Call 096068 36159</a>
+          <button class="btn" id="resetModal" style="border-color:transparent; color:var(--text-muted);">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hero Moving Slideshow
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('.hero-dot');
+      let currentHero = 0;
+      let heroInterval;
+
+      function goToHeroSlide(idx) {
+        if (!heroSlides.length) return;
+        heroSlides[currentHero].classList.remove('active');
+        if (heroDots[currentHero]) heroDots[currentHero].classList.remove('active');
+        currentHero = (idx + heroSlides.length) % heroSlides.length;
+        void heroSlides[currentHero].offsetWidth;
+        heroSlides[currentHero].classList.add('active');
+        if (heroDots[currentHero]) heroDots[currentHero].classList.add('active');
+      }
+
+      function startHeroAutoplay() {
+        clearInterval(heroInterval);
+        if (heroSlides.length > 1) {
+          heroInterval = setInterval(() => goToHeroSlide(currentHero + 1), 5000);
+        }
+      }
+
+      heroDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          goToHeroSlide(parseInt(dot.dataset.slide, 10));
+          startHeroAutoplay();
+        });
+      });
+      startHeroAutoplay();
+
+      // Sticky Navbar & Mobile Menu
+      const navbar = document.getElementById('navbar');
+      const syncNav = () => { if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 60); };
+      window.addEventListener('scroll', syncNav);
+      syncNav();
+
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+        navMenu.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => navMenu.classList.remove('active')));
+      }
+
+      // Therapy Filter Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn[data-filter]');
+      const ritualCards = document.querySelectorAll('.ritual-card');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          ritualCards.forEach(card => card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter));
+        });
+      });
+
+      // Booking Modal references
+      const modal = document.getElementById('bookingModal');
+      const ritualSelect = document.getElementById('ritualSelect');
+      const bookingForm = document.getElementById('bookingForm');
+      const formContainer = document.getElementById('bookingFormContainer');
+      const successBox = document.getElementById('bookingSuccess');
+      const successMsg = document.getElementById('successMessage');
+      const waManualLink = document.getElementById('waManualLink');
+      const dateInput = document.getElementById('bookingDate');
+      if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+
+      // Gallery Filter & Lightbox
+      const galleryFilterBtns = document.querySelectorAll('.tab-btn[data-gallery-filter]');
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const lightbox = document.getElementById('galleryLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxBookBtn = document.getElementById('lightboxBookBtn');
+      let visibleGallery = galleryItems;
+      let activeGalleryIdx = 0;
+
+      galleryFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          galleryFilterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const gfilter = btn.dataset.galleryFilter;
+          galleryItems.forEach(item => {
+            item.classList.toggle('hidden', gfilter !== 'all' && item.dataset.gcat !== gfilter);
+          });
+          visibleGallery = galleryItems.filter(i => !i.classList.contains('hidden'));
+        });
+      });
+
+      function openLightbox(idx) {
+        if (!visibleGallery.length || !lightbox) return;
+        activeGalleryIdx = (idx + visibleGallery.length) % visibleGallery.length;
+        const item = visibleGallery[activeGalleryIdx];
+        const img = item.querySelector('img');
+        if (img) { lightboxImg.src = img.src; lightboxImg.alt = img.alt; }
+        lightboxTitle.textContent = item.dataset.title || '';
+        lightboxDesc.textContent = item.dataset.desc || '';
+        lightboxBookBtn.dataset.ritual = item.dataset.ritual || 'VVIP Royal Jacuzzi Session';
+        lightbox.classList.add('open');
+      }
+
+      galleryItems.forEach(item => {
+        item.addEventListener('click', () => {
+          visibleGallery = galleryItems.filter(i => !i.classList.contains('hidden'));
+          const idx = visibleGallery.indexOf(item);
+          openLightbox(idx >= 0 ? idx : 0);
+        });
+      });
+
+      const closeLightbox = () => { if (lightbox) lightbox.classList.remove('open'); };
+      const lbCloseBtn = document.getElementById('lightboxClose');
+      const lbPrevBtn = document.getElementById('lightboxPrev');
+      const lbNextBtn = document.getElementById('lightboxNext');
+      if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+      if (lbPrevBtn) lbPrevBtn.addEventListener('click', () => openLightbox(activeGalleryIdx - 1));
+      if (lbNextBtn) lbNextBtn.addEventListener('click', () => openLightbox(activeGalleryIdx + 1));
+      if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      if (lightboxBookBtn) {
+        lightboxBookBtn.addEventListener('click', () => {
+          closeLightbox();
+          if (ritualSelect) ritualSelect.value = lightboxBookBtn.dataset.ritual;
+          if (formContainer) formContainer.style.display = 'block';
+          if (successBox) successBox.style.display = 'none';
+          if (modal) modal.classList.add('open');
+        });
+      }
+
+      // 360 Virtual Tour
+      const tourUrls = [
+        "https://www.google.com/maps/embed?pb=!4v1795949349128!6m8!1m7!1sCAoSHENJQUJJaERiOFp0ZkZQMFdKRmJSWVl2bzJpYjA.!2m2!1d0!2d0!3f349.73562022689634!4f25.226632059845983!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949463057!6m8!1m7!1sCAoSHENJQUJJaERMS2hTamJMWXB3LWtTVm1KbFk0VGg.!2m2!1d13.09548058017179!2d77.58339343733408!3f12.871380381813026!4f-12.947034081516705!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949516194!6m8!1m7!1sCAoSHENJQUJJaERuRUpuTGFCaUNWeHpaS2thUVBDMlA.!2m2!1d13.09548058017179!2d77.58339343733408!3f285.9381840419562!4f-0.5277611076019468!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949589096!6m8!1m7!1sCAoSHENJQUJJaEQ5U1BKdW9xSEs1NDJHeERWeDJneDM.!2m2!1d13.09548058017179!2d77.58339343733408!3f305.2806928651297!4f-13.163939268768459!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949621540!6m8!1m7!1sCAoSHENJQUJJaEFrTEVyeHZJSVdVc1JVY1VRNlBIV0U.!2m2!1d13.09548058017179!2d77.58339343733408!3f348.21161498242776!4f-2.1404576802292326!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949686939!6m8!1m7!1sCAoSHENJQUJJaENTUG9LTDZOTUo1b3U3NEQwcm1SU3g.!2m2!1d13.09548058017179!2d77.58339343733408!3f270.0443790984998!4f-14.449717081455944!5f0.4000000000000002",
+        "https://www.google.com/maps/embed?pb=!4v1795949734548!6m8!1m7!1sCAoSHENJQUJJaEM1b0ZjOVR6YlBmVEtRaWRiMXh4SWw.!2m2!1d13.09548058017179!2d77.58339343733408!3f330.9653870642021!4f-3.209248450089916!5f0.4000000000000002"
+      ];
+      let currentTour = 0;
+      const tourIframe = document.getElementById('virtualTourIframe');
+      const tourTabs = document.querySelectorAll('.tour-tab');
+      const tourStatus = document.getElementById('tourStatus');
+
+      function setTour(index) {
+        currentTour = (index + tourUrls.length) % tourUrls.length;
+        if (tourIframe) tourIframe.src = tourUrls[currentTour];
+        tourTabs.forEach((t, i) => t.classList.toggle('active', i === currentTour));
+        if (tourStatus) tourStatus.textContent = `Viewing Panorama ${currentTour + 1} of 7 • Drag inside the frame to rotate 360°`;
+      }
+      tourTabs.forEach(tab => tab.addEventListener('click', () => setTour(parseInt(tab.dataset.tour, 10))));
+      const prevTourBtn = document.getElementById('prevTour');
+      const nextTourBtn = document.getElementById('nextTour');
+      if (prevTourBtn) prevTourBtn.addEventListener('click', () => setTour(currentTour - 1));
+      if (nextTourBtn) nextTourBtn.addEventListener('click', () => setTour(currentTour + 1));
+
+      // WhatsApp Lead Funnel
+      let funnelState = { rec: '', therapy: '', when: '' };
+      const step1 = document.getElementById('funnelStep1');
+      const step2 = document.getElementById('funnelStep2');
+      const step3 = document.getElementById('funnelStep3');
+      const pills = [document.getElementById('pill1'), document.getElementById('pill2'), document.getElementById('pill3')];
+
+      function showFunnelStep(num) {
+        [step1, step2, step3].forEach((p, idx) => { if (p) p.classList.toggle('active', idx === num - 1); });
+        pills.forEach((pill, idx) => { if (pill) pill.classList.toggle('active', idx === num - 1); });
+      }
+
+      if (step1) {
+        step1.querySelectorAll('.goal-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            funnelState.rec = btn.dataset.rec;
+            funnelState.therapy = btn.dataset.therapy;
+            showFunnelStep(2);
+          });
+        });
+      }
+      if (step2) {
+        step2.querySelectorAll('.time-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            funnelState.when = btn.dataset.when;
+            const summaryEl = document.getElementById('funnelSummaryText');
+            if (summaryEl) summaryEl.textContent = `Recommended: ${funnelState.rec} • Preferred Window: ${funnelState.when}`;
+            showFunnelStep(3);
+          });
+        });
+      }
+      const back1 = document.getElementById('backToStep1');
+      const back2 = document.getElementById('backToStep2');
+      if (back1) back1.addEventListener('click', () => showFunnelStep(1));
+      if (back2) back2.addEventListener('click', () => showFunnelStep(2));
+
+      const funnelForm = document.getElementById('funnelLeadForm');
+      if (funnelForm) {
+        funnelForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('funnelName').value.trim();
+          const phone = document.getElementById('funnelPhone').value.trim();
+          const msg = encodeURIComponent(
+            `Hello Nian Therapy Centre! I used your Online Spa Finder:\n• Match: ${funnelState.rec}\n• Preferred Window: ${funnelState.when}\n• Name: ${name}\n• Phone: ${phone}\nPlease share available slots!`
+          );
+          window.open(`https://wa.me/919606836159?text=${msg}`, '_blank', 'noopener');
+        });
+      }
+
+      // Live Review Funnel
+      const starBtns = document.querySelectorAll('.star-pick-btn');
+      const highResult = document.getElementById('reviewFunnelHigh');
+      const supportResult = document.getElementById('reviewFunnelSupport');
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rating = parseInt(btn.dataset.rating, 10);
+          starBtns.forEach((s, idx) => s.classList.toggle('lit', idx < rating));
+          if (rating >= 4) {
+            if (highResult) highResult.style.display = 'block';
+            if (supportResult) supportResult.style.display = 'none';
+          } else {
+            if (highResult) highResult.style.display = 'none';
+            if (supportResult) supportResult.style.display = 'block';
+          }
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const ans = item.querySelector('.faq-a');
+          const isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          if (ans) ans.style.maxHeight = !isOpen ? ans.scrollHeight + 'px' : null;
+        });
+      });
+
+      // Terms & Conditions Accordion
+      const termsBox = document.getElementById('termsBox');
+      const termsToggle = document.getElementById('termsToggle');
+      const termsIcon = document.getElementById('termsIcon');
+      function openTerms() {
+        if (termsBox) termsBox.classList.add('open');
+        if (termsIcon) termsIcon.textContent = '−';
+      }
+      if (termsToggle) {
+        termsToggle.addEventListener('click', () => {
+          const opening = !termsBox.classList.contains('open');
+          termsBox.classList.toggle('open');
+          if (termsIcon) termsIcon.textContent = opening ? '−' : '+';
+        });
+      }
+      const footerTerms = document.getElementById('footerTermsLink');
+      if (footerTerms) footerTerms.addEventListener('click', openTerms);
+
+      // Booking Modal Controls
+      document.querySelectorAll('.open-booking').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (ritualSelect && btn.dataset.ritual) ritualSelect.value = btn.dataset.ritual;
+          if (formContainer) formContainer.style.display = 'block';
+          if (successBox) successBox.style.display = 'none';
+          if (modal) modal.classList.add('open');
+        });
+      });
+
+      const hideModal = () => { if (modal) modal.classList.remove('open'); };
+      const closeModalBtn = document.getElementById('closeModal');
+      const resetModalBtn = document.getElementById('resetModal');
+      const modalTermsLink = document.getElementById('modalTermsLink');
+      if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+      if (resetModalBtn) resetModalBtn.addEventListener('click', hideModal);
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
+      if (modalTermsLink) modalTermsLink.addEventListener('click', () => { hideModal(); openTerms(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          hideModal();
+          closeLightbox();
+        } else if (lightbox && lightbox.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') openLightbox(activeGalleryIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(activeGalleryIdx + 1);
+        }
+      });
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('guestName').value.trim();
+          const phone = document.getElementById('guestPhone').value.trim();
+          const ritual = ritualSelect ? ritualSelect.value : 'Spa Session';
+          const date = dateInput ? dateInput.value : '';
+          const time = document.getElementById('bookingTime').value;
+
+          const message = encodeURIComponent(
+            `Hello Nian Therapy Centre!\nI would like to book an appointment:\n\n• Therapy: ${ritual}\n• Date: ${date}\n• Time: ${time}\n• Name: ${name}\n• Phone: ${phone}`
+          );
+          const waUrl = `https://wa.me/919606836159?text=${message}`;
+
+          if (waManualLink) waManualLink.href = waUrl;
+          if (successMsg) successMsg.textContent = `Thank you, ${name}. Tap below if WhatsApp didn't open automatically to confirm "${ritual}" on ${date} at ${time}.`;
+          if (formContainer) formContainer.style.display = 'none';
+          if (successBox) successBox.style.display = 'block';
+
+          window.open(waUrl, '_blank', 'noopener');
+          bookingForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
